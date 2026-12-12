@@ -1,16 +1,34 @@
-export const Header = () => (
-  <header>
-    <div className="logo-container">
-      <div className="logo-text">ISHAN KARKI</div>
-      <div className="logo-bar"></div>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="/resume.pdf" target="_blank" rel="noreferrer" className="cta-button" style={{ display: 'inline-block', textDecoration: 'none' }}>View Resume</a>
-  </header>
-);
+import { useState } from 'react';
+import { NAV, PROFILE } from '../data';
+
+export const Header = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <a className="brand-mini" href="#home" onClick={() => setOpen(false)}>
+          <span className="monogram" aria-hidden="true">{PROFILE.initials}</span>
+          <span>{PROFILE.name}</span>
+        </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <iconify-icon icon={open ? 'ph:x-bold' : 'ph:list-bold'}></iconify-icon>
+        </button>
+        <nav className={`top-nav${open ? ' is-open' : ''}`} aria-label="Primary">
+          <ul>
+            {NAV.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+};

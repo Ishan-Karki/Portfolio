@@ -1,55 +1,78 @@
-export const Contact = () => (
-  <section id="contact" className="contact-section">
-    <div className="contact-container">
-      
-      <div className="contact-info">
-        <h2 className="contact-title serif-italic" style={{ marginBottom: '16px', fontSize: 'clamp(80px, 8vw, 120px)', lineHeight: 1 }}>
-          Initiate<br/>Sequence.
-        </h2>
-        <p className="sans-body" style={{ color: 'rgba(0,0,0,0.5)', textTransform: 'uppercase', fontSize: '10px', fontWeight: 'bold', letterSpacing: '0.15em', marginBottom: '48px' }}>
-          Open for collaborations
+import { useState } from 'react';
+import { NAV, PROFILE, SOCIALS } from '../data';
+
+export const Contact = () => {
+  const [sent, setSent] = useState(false);
+
+  return (
+    <>
+      <section id="contact" className="contact-band">
+        <h2>Get in Touch</h2>
+        <p>
+          {PROFILE.tagline}. {PROFILE.focus}.{' '}
+          <a href={`mailto:${PROFILE.email}`} style={{ color: '#D99B38' }}>{PROFILE.email}</a>
         </p>
-        
-        <div className="social-links" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <a href="mailto:karkiishan6295@gmail.com" style={{ textDecoration: 'none', color: 'inherit', fontSize: '14px', letterSpacing: '0.15em', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <iconify-icon icon="ph:envelope-simple-bold" style={{ fontSize: '24px' }}></iconify-icon>
-            karkiishan6295@gmail.com
-          </a>
-          <a href="https://github.com/Ishan-Karki" target="_blank" rel="noreferrer" style={{ textDecoration: 'none', color: 'inherit', fontSize: '14px', letterSpacing: '0.15em', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <iconify-icon icon="ph:github-logo-bold" style={{ fontSize: '24px' }}></iconify-icon>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/ishan-karki-a95549333/" target="_blank" rel="noreferrer" style={{ textDecoration: 'none', color: 'inherit', fontSize: '14px', letterSpacing: '0.15em', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <iconify-icon icon="ph:linkedin-logo-bold" style={{ fontSize: '24px' }}></iconify-icon>
-            LinkedIn
-          </a>
-          <a href="https://www.instagram.com/_lshan._/?hl=en" target="_blank" rel="noreferrer" style={{ textDecoration: 'none', color: 'inherit', fontSize: '14px', letterSpacing: '0.15em', fontWeight: 700, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <iconify-icon icon="ph:instagram-logo-bold" style={{ fontSize: '24px' }}></iconify-icon>
-            Instagram
-          </a>
-        </div>
-      </div>
-      
-      <div className="contact-form">
-        <form onSubmit={(e) => e.preventDefault()}>
-          <div className="form-group">
-            <input type="text" id="name" className="form-input" placeholder=" " />
-            <label htmlFor="name" className="form-label">Full Name</label>
+        <a className="btn btn-amber" href={`mailto:${PROFILE.email}`}>Contact Us</a>
+
+        <form
+          className="contact-form-card"
+          onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+        >
+          <div className="field">
+            <label htmlFor="c-name">Full Name</label>
+            <input id="c-name" name="name" type="text" placeholder="Your name" required />
           </div>
-          
-          <div className="form-group">
-            <input type="email" id="email" className="form-input" placeholder=" " />
-            <label htmlFor="email" className="form-label">Email Address</label>
+          <div className="field">
+            <label htmlFor="c-email">Email Address</label>
+            <input id="c-email" name="email" type="email" placeholder="you@example.com" required />
           </div>
-          
-          <div className="form-group">
-            <input type="text" id="subject" className="form-input" placeholder=" " />
-            <label htmlFor="subject" className="form-label">How can I help?</label>
+          <div className="field">
+            <label htmlFor="c-msg">How can I help?</label>
+            <textarea id="c-msg" name="message" placeholder="How can I help?" required />
           </div>
-          
-          <button type="submit" className="submit-btn">Send Message</button>
+          <button className="btn" type="submit" style={{ justifyContent: 'center' }}>
+            {sent ? 'Ready — email me directly to send' : 'Send Message'}
+          </button>
+          {sent && (
+            <p className="form-note">
+              This form has no backend yet. Email me directly at {PROFILE.email}.
+            </p>
+          )}
         </form>
-      </div>
-    </div>
-  </section>
-);
+      </section>
+
+      <footer className="site-footer">
+        <div className="container">
+          <div className="footer-brand">
+            <div className="footer-avatar" aria-hidden="true">{PROFILE.initials}</div>
+            <h2>{PROFILE.name}</h2>
+            <p>{PROFILE.role}</p>
+          </div>
+
+          <nav className="footer-links" aria-label="Footer">
+            {NAV.map((l) => (
+              <a key={l.label} href={l.href}>{l.label}</a>
+            ))}
+            <a href={PROFILE.resume} target="_blank" rel="noreferrer">Resume</a>
+          </nav>
+        </div>
+
+        <div className="container footer-bottom">
+          <span>{PROFILE.name} © Copyright 2026. All rights reserved.</span>
+          <div className="footer-socials">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
+                <iconify-icon icon={s.icon}></iconify-icon>
+              </a>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+};
