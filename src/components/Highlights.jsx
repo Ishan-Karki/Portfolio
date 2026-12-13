@@ -3,7 +3,8 @@ import { HIGHLIGHTS } from '../data';
 export const Highlights = () => (
   <section id="highlights" className="section highlights-section">
     <div className="container">
-      <div className="section-head">
+      <div className="section-head center">
+        <span className="kicker">Focus areas</span>
         <h2 className="section-title">Highlights</h2>
       </div>
 
@@ -26,7 +27,6 @@ export const Highlights = () => (
               key={h.title}
               className="highlight-card"
               href={h.href}
-              style={{ textDecoration: 'none' }}
               {...(h.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
             >
               {inner}
@@ -35,10 +35,6 @@ export const Highlights = () => (
             <article className="highlight-card" key={h.title}>{inner}</article>
           );
         })}
-      </div>
-
-      <div className="center-action">
-        <a className="btn" href="#projects">Show All</a>
       </div>
     </div>
   </section>

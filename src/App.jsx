@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import './index.css';
+import { initTheme } from './theme';
 
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -11,6 +12,10 @@ import { Highlights } from './components/Highlights';
 import { Contact } from './components/Contact';
 
 function App() {
+  useEffect(() => {
+    initTheme();
+  }, []);
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
@@ -35,7 +40,7 @@ function App() {
       const id = a.getAttribute('href');
       if (id.length > 1) {
         const el = document.querySelector(id);
-        if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -58 }); }
+        if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -92 }); }
       }
     };
     document.addEventListener('click', onClick);

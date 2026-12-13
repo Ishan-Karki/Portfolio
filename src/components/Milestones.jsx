@@ -3,10 +3,8 @@ import { MILESTONES } from '../data';
 export const Milestones = () => (
   <section id="milestones" className="section milestones-section">
     <div className="container">
-      <div className="section-head">
-        <div className="milestone-icon" aria-hidden="true">
-          <iconify-icon icon="ph:trophy-bold"></iconify-icon>
-        </div>
+      <div className="section-head center">
+        <span className="kicker">Certifications &amp; learning</span>
         <h2 className="section-title">Milestones</h2>
       </div>
 
@@ -22,15 +20,10 @@ export const Milestones = () => (
               {...(m.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
             >
               {m.linkLabel}
-              <iconify-icon icon="ph:arrow-right-bold"></iconify-icon>
+              <iconify-icon icon="ph:arrow-up-right-bold"></iconify-icon>
             </a>
           </article>
         ))}
-      </div>
-
-      <div className="dots" aria-hidden="true">
-        <span className="active"></span>
-        <span></span>
       </div>
     </div>
   </section>

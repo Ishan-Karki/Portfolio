@@ -9,11 +9,14 @@ export const Projects = () => {
   return (
     <section id="projects" className="section projects-section">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <h2 className="section-title">Projects</h2>
-            <p className="section-sub">Featured Project</p>
-          </div>
+        <div className="section-head center">
+          <span className="kicker">Selected work</span>
+          <h2 className="section-title">My Work</h2>
+          <p className="section-sub">A glimpse of what I have been creating.</p>
+        </div>
+
+        <div className="projects-head">
+          <p className="kicker">{project.kicker}</p>
           <div className="arrow-controls" aria-label="Project navigation">
             <button type="button" className="arrow-btn" aria-label="Previous project" disabled={index === 0} onClick={() => setIndex((i) => Math.max(0, i - 1))}>
               <iconify-icon icon="ph:caret-left-bold"></iconify-icon>
@@ -30,7 +33,6 @@ export const Projects = () => {
               <img src={project.image} alt={project.imageAlt} loading="lazy" />
             </div>
             <div className="project-body">
-              <p className="project-kicker">{project.kicker}</p>
               <h3 className="project-title">{project.title}</h3>
               <p className="project-text">
                 <strong>{project.highlight}</strong> {project.text}
@@ -39,7 +41,10 @@ export const Projects = () => {
                 {project.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
               </div>
               <div className="project-actions">
-                <a className="btn" href={project.live} target="_blank" rel="noreferrer">View Project</a>
+                <a className="btn btn-dark btn-sm" href={project.live} target="_blank" rel="noreferrer">
+                  <span className="btn-ico" aria-hidden="true"><iconify-icon icon="ph:arrow-up-right-bold"></iconify-icon></span>
+                  View Project
+                </a>
                 <a className="text-link" href={project.github} target="_blank" rel="noreferrer">
                   GitHub
                   <iconify-icon icon="ph:arrow-up-right-bold"></iconify-icon>
