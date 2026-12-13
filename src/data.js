@@ -21,22 +21,8 @@ export const SOCIALS = [
 export const ABOUT = {
   heading: 'Making AI Happen.',
   paragraphs: [
-    {
-      lead: 'Artificial Intelligence',
-      text: 'As a Kathmandu University undergraduate, I am focused on the endless possibilities of ',
-      tail: '. I specialize in building automated systems and AI-powered services, transforming complex challenges into streamlined, intelligent solutions.',
-    },
-    {
-      lead: 'automation',
-      text: 'I value precision, craftsmanship, and the power of ',
-      tail: ' to redefine the digital landscape.',
-    },
+    'Computer Science undergraduate at Kathmandu University focused on building full-stack web apps, AI-driven tools, and clean, minimal interfaces. Beyond code, I stay disciplined in the gym, follow international football, and trek high-altitude Himalayan trails including Annapurna Base Camp, Gosaikunda, and Tilicho.',
   ],
-  certification: {
-    title: 'AI Essentials Certified',
-    text: 'Committed to implementing rapidly evolving tech.',
-    href: 'https://freeacademy.ai/verify/CA-2026-AE-YVY5GH',
-  },
 };
 
 export const PROJECTS = [
@@ -51,6 +37,20 @@ export const PROJECTS = [
     live: 'https://task-verse.netlify.app/',
     github: 'https://github.com/Ishan-Karki',
     spotlight: true,
+  },
+  {
+    kicker: 'Upcoming Project',
+    title: 'Project 02 — In Progress',
+    text: 'A new build is underway. Overview, stack and links will land here.',
+    status: 'Coming Soon',
+    isUpcoming: true,
+  },
+  {
+    kicker: 'Upcoming Project',
+    title: 'Project 03 — In Progress',
+    text: 'Design and logic in progress. Details will be published soon.',
+    status: 'Coming Soon',
+    isUpcoming: true,
   },
 ];
 

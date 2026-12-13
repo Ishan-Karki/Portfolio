@@ -8,7 +8,13 @@ export const About = () => (
           <h2 className="section-title">About Me</h2>
           <div className="about-visual">
             <figure>
-              <img src="/about-visual.jpg" alt={`${PROFILE.name} workspace visual`} loading="lazy" />
+              <img
+                src="/about-portrait.webp"
+                alt={`Portrait of ${PROFILE.name} in Kathmandu, Nepal`}
+                decoding="async"
+                width="1200"
+                height="900"
+              />
               <figcaption>
                 <span>{PROFILE.name}</span>
                 <span>{PROFILE.location}</span>
@@ -20,23 +26,8 @@ export const About = () => (
         <div className="about-copy">
           <p className="about-lede">{ABOUT.heading}</p>
           {ABOUT.paragraphs.map((p) => (
-            <p key={p.lead}>
-              {p.text}
-              <strong>{p.lead}</strong>
-              {p.tail}
-            </p>
+            <p key={p}>{p}</p>
           ))}
-
-          <div className="cert-box">
-            <div>
-              <h3>{ABOUT.certification.title}</h3>
-              <p>{ABOUT.certification.text}</p>
-            </div>
-            <a className="cert-link" href={ABOUT.certification.href} target="_blank" rel="noreferrer">
-              Verify
-              <iconify-icon icon="ph:arrow-up-right-bold"></iconify-icon>
-            </a>
-          </div>
 
           <div className="about-actions">
             <a className="btn btn-dark" href={PROFILE.resume} target="_blank" rel="noreferrer">
