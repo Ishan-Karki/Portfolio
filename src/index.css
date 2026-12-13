@@ -430,14 +430,6 @@ iconify-icon{display:inline-flex;line-height:1}
   position:relative;z-index:2;width:100%;height:100%;
   display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vw,24px);
 }
-.ac-close{
-  position:absolute;top:clamp(16px,2.4vw,30px);right:clamp(16px,2.4vw,30px);z-index:3;
-  width:38px;height:38px;border-radius:999px;border:1px solid var(--line-2);
-  background:var(--surface);color:var(--ink);cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;font-size:15px;
-  transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
-}
-.ac-close:hover{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .ac-modal{
   width:min(880px,100%);max-height:min(88vh,860px);overflow:auto;overscroll-behavior:contain;
   background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:24px;
@@ -545,8 +537,6 @@ a.highlight-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .contact-lead{
   color:var(--body);font-size:14px;max-width:520px;margin:0 auto;
 }
-.contact-lead a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.contact-lead a:hover{color:var(--muted)}
 .contact-socials{
   display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:clamp(24px,3.4vw,34px) 0 0;
 }
@@ -600,11 +590,6 @@ a.highlight-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 }
 .footer-brand h2{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:.01em}
 .footer-brand p{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.footer-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:22px 0}
-.footer-links a{
-  font-size:11.5px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .25s var(--ease);
-}
-.footer-links a:hover{color:var(--ink)}
 .footer-bottom{
   display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
   border-top:1px solid var(--line);padding:18px 0 20px;font-size:11px;color:var(--muted);

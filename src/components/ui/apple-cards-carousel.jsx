@@ -119,15 +119,6 @@ export const Card = ({ card, index }) => {
               transition={{ duration: 0.25 }}
             />
             <div className="ac-modal-layer">
-              <button
-                type="button"
-                className="ac-close"
-                aria-label={`Close ${card.title} details`}
-                onClick={handleClose}
-              >
-                <iconify-icon icon="ph:x-bold"></iconify-icon>
-              </button>
-
               <Motion.div
                 ref={containerRef}
                 layoutId={layoutId}

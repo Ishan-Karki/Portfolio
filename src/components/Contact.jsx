@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NAV, PROFILE, SOCIALS } from '../data';
+import { PROFILE, SOCIALS } from '../data';
 import { ThemeToggle } from './ThemeToggle';
 
 export const Contact = () => {
@@ -14,10 +14,7 @@ export const Contact = () => {
             <span className="status-dot" aria-hidden="true"></span>
             {PROFILE.tagline}
           </span>
-          <p className="contact-lead">
-            {PROFILE.focus}.{' '}
-            <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-          </p>
+          <p className="contact-lead">{PROFILE.focus}.</p>
 
           <div className="contact-socials">
             {SOCIALS.map((s) => (
@@ -69,12 +66,6 @@ export const Contact = () => {
                   <p>{PROFILE.location}</p>
                 </div>
               </div>
-              <nav className="footer-links" aria-label="Footer">
-                {NAV.map((l) => (
-                  <a key={l.label} href={l.href}>{l.label}</a>
-                ))}
-                <a href={PROFILE.resume} target="_blank" rel="noreferrer">Resume</a>
-              </nav>
             </div>
 
             <div className="footer-bottom">
