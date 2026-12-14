@@ -25,20 +25,7 @@ export const About = () => (
 
         <div className="about-copy">
           <p className="about-lede">{ABOUT.heading}</p>
-          {ABOUT.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-
-          <div className="about-actions">
-            <a className="btn btn-dark" href={PROFILE.resume} target="_blank" rel="noreferrer">
-              <span className="btn-ico" aria-hidden="true"><iconify-icon icon="ph:download-simple-bold"></iconify-icon></span>
-              Download My CV
-            </a>
-            <a className="btn btn-ghost" href={`mailto:${PROFILE.email}`}>
-              <span className="btn-ico" aria-hidden="true"><iconify-icon icon="ph:envelope-simple-bold"></iconify-icon></span>
-              Email Me
-            </a>
-          </div>
+          <p>{ABOUT.text}</p>
         </div>
       </div>
     </div>

@@ -10,7 +10,7 @@ import { useOutsideClick } from '../../hooks/useOutsideClick';
 
 const CarouselContext = createContext({ onCardClose: () => {} });
 
-export const Carousel = ({ items, initialScroll = 0 }) => {
+export const Carousel = ({ items }) => {
   const carouselRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -26,7 +26,6 @@ export const Carousel = ({ items, initialScroll = 0 }) => {
     const el = carouselRef.current;
     if (!el) return undefined;
 
-    el.scrollLeft = initialScroll;
     checkScrollability();
 
     el.addEventListener('scroll', checkScrollability, { passive: true });
@@ -35,7 +34,7 @@ export const Carousel = ({ items, initialScroll = 0 }) => {
       el.removeEventListener('scroll', checkScrollability);
       window.removeEventListener('resize', checkScrollability);
     };
-  }, [initialScroll, checkScrollability, items.length]);
+  }, [checkScrollability, items.length]);
 
   const scrollBy = (delta) => carouselRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
   const onCardClose = useCallback(() => {
@@ -199,7 +198,7 @@ export const UpcomingCard = ({ card }) => (
   </article>
 );
 
-export const BlurImage = ({ src, alt, className = '', ...rest }) => {
+const BlurImage = ({ src, alt, className = '', ...rest }) => {
   const [loaded, setLoaded] = useState(false);
 
   return (

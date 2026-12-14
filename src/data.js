@@ -1,7 +1,6 @@
 export const PROFILE = {
   name: 'Ishan Karki',
   initials: 'IK',
-  title: 'Ishan Karki | Software Engineer',
   role: 'Kathmandu University • Computer Science Student',
   focus: 'Focused on Python, AI, and Scalable Logic',
   heroLine: 'Design • Develop • Automate',
@@ -20,9 +19,7 @@ export const SOCIALS = [
 
 export const ABOUT = {
   heading: 'Making AI Happen.',
-  paragraphs: [
-    'Computer Science undergraduate at Kathmandu University focused on building full-stack web apps, AI-driven tools, and clean, minimal interfaces. Beyond code, I stay disciplined in the gym, follow international football, and trek high-altitude Himalayan trails including Annapurna Base Camp, Gosaikunda, and Tilicho.',
-  ],
+  text: 'Computer Science undergraduate at Kathmandu University focused on building full-stack web apps, AI-driven tools, and clean, minimal interfaces. Beyond code, I stay disciplined in the gym, follow international football, and trek high-altitude Himalayan trails including Annapurna Base Camp, Gosaikunda, and Tilicho.',
 };
 
 export const PROJECTS = [

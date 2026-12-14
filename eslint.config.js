@@ -23,6 +23,7 @@ export default defineConfig([
       },
     },
     rules: {
+      // Components are used only in JSX, which this setup cannot see.
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
